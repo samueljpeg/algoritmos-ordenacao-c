@@ -65,7 +65,17 @@ cppcheck:
 clean:
 	rm -f $(TARGET) $(TEST_TARGET) sort_profile $(ALL_OBJS) $(ALL_OBJS:.o=.d) *.gcov gmon.out
 	find . \( -name '*.gcda' -o -name '*.gcno' \) -delete
+	rm -f bench_sort
 
 .PHONY: all test coverage profile cppcheck clean
 
 -include $(ALL_OBJS:.o=.d)
+# Benchmark dos algoritmos
+bench_sort: src/bench.c $(ALG_SRCS) src/algoritmos.h src/metricas.h
+	$(CC) $(WARN) -O2 -o $@ src/bench.c $(ALG_SRCS)
+
+bench: bench_sort
+	mkdir -p docs
+	./bench_sort > docs/benchmark.csv
+
+.PHONY: bench
