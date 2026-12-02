@@ -12,7 +12,7 @@ Todos os testes foram aprovados.
 
 ## 2. Análise estática — Cppcheck
 
-Foram analisados oito arquivos de código-fonte, sem ocorrências reportadas nas categorias habilitadas.
+Foram analisados nove arquivos de código-fonte, sem ocorrências reportadas nas categorias habilitadas.
 
 ## 3. Cobertura de código — GCOV
 

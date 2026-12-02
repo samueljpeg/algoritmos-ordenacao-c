@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 
 # Diretorios do projeto
 RAIZ = Path(__file__).resolve().parent.parent
-ARQUIVO = RAIZ / "docs" / "benchmark.csv"
+ARQUIVO = RAIZ / "docs" / "resultados.csv"
 SAIDA = RAIZ / "docs" / "graficos"
 
 SAIDA.mkdir(parents=True, exist_ok=True)

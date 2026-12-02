@@ -145,4 +145,4 @@ Os algoritmos avançados demonstraram maior eficiência para grandes vetores ale
 
 Conclui-se que a escolha de um algoritmo de ordenação deve considerar o tamanho da entrada, sua organização inicial, a complexidade computacional e as características da implementação.
 
-Os dados completos encontram-se no arquivo [benchmark.csv](benchmark.csv), permitindo a reprodução e a conferência dos resultados apresentados.
+Os dados completos encontram-se no arquivo [resultados.csv](resultados.csv), permitindo a reprodução e a conferência dos resultados apresentados.

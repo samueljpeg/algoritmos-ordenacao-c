@@ -76,6 +76,6 @@ bench_sort: src/bench.c $(ALG_SRCS) src/algoritmos.h src/metricas.h
 
 bench: bench_sort
 	mkdir -p docs
-	./bench_sort > docs/benchmark.csv
+	./bench_sort > docs/resultados.csv
 
 .PHONY: bench
