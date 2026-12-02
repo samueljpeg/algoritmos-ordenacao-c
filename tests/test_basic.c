@@ -15,37 +15,93 @@ static int estaOrdenado(const int v[], int n)
     return 1;
 }
 
-static long soma(const int v[], int n)
+static int comparaInt(const void *a, const void *b)
 {
-    long s = 0;
-    for (int i = 0; i < n; i++)
-        s += v[i];
-    return s;
+    int x = *(const int *)a;
+    int y = *(const int *)b;
+
+    return (x > y) - (x < y);
 }
 
-/* Ordena uma cópia de 'orig' e confere: (1) está ordenado e (2) não perdeu elementos */
-static void verifica(const char *alg, const char *caso, SortFn fn, const int orig[], int n)
+/* Confere a ordenacao e a preservacao dos elementos */
+static void verifica(const char *alg, const char *caso,
+                     SortFn fn, const int orig[], int n)
 {
-    int *v = malloc((size_t)(n > 0 ? n : 1) * sizeof(int));
-    if (v == NULL)
+    size_t tamanho = (size_t)(n > 0 ? n : 1);
+
+    int *v = malloc(tamanho * sizeof(int));
+    int *ref = malloc(tamanho * sizeof(int));
+
+    if (v == NULL || ref == NULL)
     {
-        fprintf(stderr, "falta de memória\n");
+        free(v);
+        free(ref);
+        fprintf(stderr, "Falta de memoria\n");
         exit(2);
     }
-    for (int i = 0; i < n; i++)
-        v[i] = orig[i];
 
-    long antes = soma(v, n);
+    for (int i = 0; i < n; i++)
+    {
+        v[i] = orig[i];
+        ref[i] = orig[i];
+    }
+
+    qsort(ref, (size_t)n, sizeof(int), comparaInt);
+
     Metricas m = {0, 0};
     fn(v, n, &m);
 
-    int ok = estaOrdenado(v, n) && soma(v, n) == antes;
-    printf("%-7s  %-10s %s\n", ok ? "PASSOU" : "FALHOU", alg, caso);
+    int ok = estaOrdenado(v, n);
+
+    for (int i = 0; i < n; i++)
+    {
+        if (v[i] != ref[i])
+        {
+            ok = 0;
+            break;
+        }
+    }
+
+    printf("%-7s  %-10s %s\n",
+           ok ? "PASSOU" : "FALHOU", alg, caso);
+
     if (!ok)
         falhas++;
+
     free(v);
+    free(ref);
 }
 
+static void testaGrandes(const char *nome, SortFn fn)
+{
+    int n = 10000;
+    int *g = malloc((size_t)n * sizeof(int));
+
+    if (g == NULL)
+    {
+        fprintf(stderr, "Falta de memoria\n");
+        exit(2);
+    }
+
+    srand(1);
+
+    for (int i = 0; i < n; i++)
+        g[i] = rand() % 5000;
+
+    verifica(nome, "grande aleat", fn, g, n);
+
+    for (int i = 0; i < n; i++)
+        g[i] = i;
+
+    verifica(nome, "grande ord", fn, g, n);
+
+    for (int i = 0; i < n; i++)
+        g[i] = n - i;
+
+    verifica(nome, "grande inv", fn, g, n);
+
+    free(g);
+}
 static void testaAlgoritmo(const char *nome, SortFn fn)
 {
     int aleatorio[] = {5, 1, 4, 2, 8};
@@ -103,6 +159,12 @@ int main(void)
     testaAlgoritmo("merge", mergeSort);
     testaAlgoritmo("quick", quickSort);
     testaAlgoritmo("heap", heapSort);
+    testaGrandes("bubble", bubbleSort);
+    testaGrandes("selection", selectionSort);
+    testaGrandes("insertion", insertionSort);
+    testaGrandes("merge", mergeSort);
+    testaGrandes("quick", quickSort);
+    testaGrandes("heap", heapSort);
     testaMetricas("bubble", "{5,1,4,2,8}", bubbleSort, base, 5, 9, 4);
     testaMetricas("bubble", "ordenado", bubbleSort, ordenado, 5, 4, 0);
     testaMetricas("selection", "{5,1,4,2,8}", selectionSort, base, 5, 10, 2);
@@ -115,7 +177,6 @@ int main(void)
     testaMetricas("quick", "ordenado", quickSort, ordenado, 5, 12, 0);
     testaMetricas("heap", "{5,1,4,2,8}", heapSort, base, 5, 12, 10);
     testaMetricas("heap", "ordenado", heapSort, ordenado, 5, 12, 10);
-    /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
 
     if (falhas > 0)
     {
