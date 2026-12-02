@@ -1,0 +1,61 @@
+        -:    0:Source:src/avancados/heap.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+    45046:    3:static void heapify(int v[], int n, int i, Metricas *m)
+        -:    4:{
+   387876:    5:    while (i < n / 2)
+        -:    6:    {
+   353380:    7:        int maior = i;
+   353380:    8:        int esquerda = 2 * i + 1;
+   353380:    9:        int direita = 2 * i + 2;
+        -:   10:
+   353380:   11:        if (esquerda < n)
+        -:   12:        {
+   353380:   13:            m->comparacoes++;
+        -:   14:
+   353380:   15:            if (v[esquerda] > v[maior])
+   335222:   16:                maior = esquerda;
+        -:   17:        }
+        -:   18:
+   353380:   19:        if (direita < n)
+        -:   20:        {
+   353190:   21:            m->comparacoes++;
+        -:   22:
+   353190:   23:            if (v[direita] > v[maior])
+   165215:   24:                maior = direita;
+        -:   25:        }
+        -:   26:
+   353380:   27:        if (maior == i)
+    10550:   28:            break;
+        -:   29:
+   342830:   30:        int aux = v[i];
+   342830:   31:        v[i] = v[maior];
+   342830:   32:        v[maior] = aux;
+   342830:   33:        m->trocas++;
+        -:   34:
+   342830:   35:        i = maior;
+        -:   36:    }
+    45046:   37:}
+        -:   38:
+       12:   39:void heapSort(int v[], int n, Metricas *m)
+        -:   40:{
+       12:   41:    if (n < 2)
+        2:   42:        return;
+        -:   43:
+        -:   44:    // Construir o Max Heap
+    15027:   45:    for (int i = n / 2 - 1; i >= 0; i--)
+        -:   46:    {
+    15017:   47:        heapify(v, n, i, m);
+        -:   48:    }
+        -:   49:
+        -:   50:    // Extrair os maiores elementos
+    30039:   51:    for (int i = n - 1; i > 0; i--)
+        -:   52:    {
+    30029:   53:        int aux = v[0];
+    30029:   54:        v[0] = v[i];
+    30029:   55:        v[i] = aux;
+    30029:   56:        m->trocas++;
+        -:   57:
+    30029:   58:        heapify(v, i, 0, m);
+        -:   59:    }
+        -:   60:}

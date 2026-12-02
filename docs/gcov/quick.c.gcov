@@ -1,0 +1,66 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+    20233:    3:static void ordena(int v[], int baixo, int alto, Metricas *m)
+        -:    4:{
+    20233:    5:    if (baixo >= alto)
+    #####:    6:        return;
+        -:    7:
+    20233:    8:    int i = baixo;
+    20233:    9:    int j = alto;
+        -:   10:
+        -:   11:    // Pivo do meio para evitar particoes ruins
+        -:   12:    // em vetores crescentes ou decrescentes
+    20233:   13:    int pivo = v[baixo + (alto - baixo) / 2];
+        -:   14:
+    94807:   15:    while (i <= j)
+        -:   16:    {
+        -:   17:        while (1)
+        -:   18:        {
+   206751:   19:            m->comparacoes++;
+        -:   20:
+   206751:   21:            if (v[i] >= pivo)
+    54341:   22:                break;
+        -:   23:
+   152410:   24:            i++;
+        -:   25:        }
+        -:   26:
+        -:   27:        while (1)
+        -:   28:        {
+   216761:   29:            m->comparacoes++;
+        -:   30:
+   216761:   31:            if (v[j] <= pivo)
+    54341:   32:                break;
+        -:   33:
+   162420:   34:            j--;
+        -:   35:        }
+        -:   36:
+    54341:   37:        if (i <= j)
+        -:   38:        {
+    52380:   39:            if (i != j)
+        -:   40:            {
+    38091:   41:                int aux = v[i];
+    38091:   42:                v[i] = v[j];
+    38091:   43:                v[j] = aux;
+    38091:   44:                m->trocas++;
+        -:   45:            }
+        -:   46:
+    52380:   47:            i++;
+    52380:   48:            j--;
+        -:   49:        }
+        -:   50:    }
+        -:   51:
+    20233:   52:    if (baixo < j)
+     8307:   53:        ordena(v, baixo, j, m);
+        -:   54:
+    20233:   55:    if (i < alto)
+    11916:   56:        ordena(v, i, alto, m);
+        -:   57:}
+        -:   58:
+       12:   59:void quickSort(int v[], int n, Metricas *m)
+        -:   60:{
+       12:   61:    if (n < 2)
+        2:   62:        return;
+        -:   63:
+       10:   64:    ordena(v, 0, n - 1, m);
+        -:   65:}

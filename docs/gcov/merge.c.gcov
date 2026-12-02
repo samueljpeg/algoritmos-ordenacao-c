@@ -1,0 +1,67 @@
+        -:    0:Source:src/avancados/merge.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:#include <stdlib.h>
+        -:    3:#include <stdio.h>
+        -:    4:
+    30029:    5:static void intercala(int v[], int aux[], int esq,
+        -:    6:                      int meio, int dir, Metricas *m)
+        -:    7:{
+    30029:    8:    int i = esq;
+    30029:    9:    int j = meio + 1;
+    30029:   10:    int k = esq;
+        -:   11:
+   284105:   12:    while (i <= meio && j <= dir)
+        -:   13:    {
+   254076:   14:        m->comparacoes++;
+        -:   15:
+   254076:   16:        if (v[i] <= v[j])
+   130364:   17:            aux[k++] = v[i++];
+        -:   18:        else
+   123712:   19:            aux[k++] = v[j++];
+        -:   20:    }
+        -:   21:
+   106746:   22:    while (i <= meio)
+    76717:   23:        aux[k++] = v[i++];
+        -:   24:
+   100184:   25:    while (j <= dir)
+    70155:   26:        aux[k++] = v[j++];
+        -:   27:
+        -:   28:    // Copiar os elementos para o vetor original
+   430977:   29:    for (k = esq; k <= dir; k++)
+        -:   30:    {
+   400948:   31:        v[k] = aux[k];
+   400948:   32:        m->trocas++;
+        -:   33:    }
+    30029:   34:}
+        -:   35:
+    60068:   36:static void ordena(int v[], int aux[], int esq,
+        -:   37:                   int dir, Metricas *m)
+        -:   38:{
+    60068:   39:    if (esq >= dir)
+    30039:   40:        return;
+        -:   41:
+    30029:   42:    int meio = esq + (dir - esq) / 2;
+        -:   43:
+    30029:   44:    ordena(v, aux, esq, meio, m);
+    30029:   45:    ordena(v, aux, meio + 1, dir, m);
+        -:   46:
+    30029:   47:    intercala(v, aux, esq, meio, dir, m);
+        -:   48:}
+        -:   49:
+       12:   50:void mergeSort(int v[], int n, Metricas *m)
+        -:   51:{
+       12:   52:    if (n < 2)
+        2:   53:        return;
+        -:   54:
+       10:   55:    int *aux = malloc((size_t)n * sizeof(int));
+        -:   56:
+       10:   57:    if (aux == NULL)
+        -:   58:    {
+    #####:   59:        fprintf(stderr, "Erro ao alocar memoria\n");
+    #####:   60:        return;
+        -:   61:    }
+        -:   62:
+       10:   63:    ordena(v, aux, 0, n - 1, m);
+        -:   64:
+       10:   65:    free(aux);
+        -:   66:}
