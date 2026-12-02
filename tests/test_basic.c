@@ -101,6 +101,7 @@ int main(void)
     testaAlgoritmo("selection", selectionSort);
     testaAlgoritmo("insertion", insertionSort);
     testaAlgoritmo("merge", mergeSort);
+    testaAlgoritmo("quick", quickSort);
     testaMetricas("bubble", "{5,1,4,2,8}", bubbleSort, base, 5, 9, 4);
     testaMetricas("bubble", "ordenado", bubbleSort, ordenado, 5, 4, 0);
     testaMetricas("selection", "{5,1,4,2,8}", selectionSort, base, 5, 10, 2);
@@ -109,6 +110,8 @@ int main(void)
     testaMetricas("insertion", "ordenado", insertionSort, ordenado, 5, 4, 0);
     testaMetricas("merge", "{5,1,4,2,8}", mergeSort, base, 5, 8, 12);
     testaMetricas("merge", "ordenado", mergeSort, ordenado, 5, 7, 12);
+    testaMetricas("quick", "{5,1,4,2,8}", quickSort, base, 5, 11, 2);
+    testaMetricas("quick", "ordenado", quickSort, ordenado, 5, 12, 0);
     /* TODO: adicione aqui as chamadas dos demais algoritmos, à medida que os implementar */
 
     if (falhas > 0)
