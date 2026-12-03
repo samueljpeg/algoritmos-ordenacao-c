@@ -46,3 +46,20 @@ A inteligência artificial auxiliou na organização das etapas e na implementa�
 A execução dos testes permitiu confrontar as sugestões recebidas com resultados concretos.
 O uso da ferramenta exige cuidado, pois códigos e explicações gerados podem conter erros.
 A compreensão das implementações e a responsabilidade pela entrega permanecem com os integrantes.
+
+## 5. Exemplos de prompts reais
+
+Durante o desenvolvimento, foram realizadas solicitações como:
+
+- "estou no computador da empresa, como posso fazer pra ccolocar linux, ja que o ti adm nao permite essas alteraços?"
+- "poderia fazer a versao pra que eu veja e enttenda como o trabalho vai ficar?"
+- "vamos comecar do zero agora"
+- "continuar estudo de algoritimos"
+
+O ChatGPT forneceu orientações, implementações de código,
+testes, scripts e sugestões de documentação.
+
+Os resultados foram obtidos por meio da execução das
+ferramentas no GitHub Codespaces, incluindo a reprodução
+dos testes e experimentos em um novo clone do repositório.
+
